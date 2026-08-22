@@ -25,7 +25,7 @@
 
   // Configure this endpoint later with your own backend. Expected JSON: {status:"online"|"idle"|"dnd"|"offline"}
   // Static sites cannot securely read a private Discord user's live presence by themselves.
-  const endpoint=window.COSMO_STATUS_ENDPOINT || "";
+  const endpoint="https://cosmo-discord-tracker.onrender.com/status";
   async function refresh(){
     if(!endpoint){ paint('','Offline / tracker not linked'); conn.textContent='Needs secure status endpoint'; return; }
     try{
