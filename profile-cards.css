@@ -1,0 +1,115 @@
+
+/* COSMO PROFILE CARDS — styled like actual profile cards, not generic boxes */
+.profile-card-grid{
+  position:relative;
+  z-index:12;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(210px,1fr));
+  gap:16px;
+  width:min(930px,calc(100vw - 48px));
+  margin-top:28px;
+}
+.profile-live-card{
+  position:relative;
+  min-height:286px;
+  overflow:hidden;
+  border:1px solid rgba(122,208,255,.2);
+  background:linear-gradient(160deg,rgba(11,20,31,.96),rgba(4,8,14,.98));
+  box-shadow:0 18px 55px rgba(0,0,0,.38);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.profile-live-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(121,220,255,.75);
+  box-shadow:0 28px 75px rgba(0,0,0,.58),0 0 28px rgba(64,181,255,.13);
+}
+.profile-banner{
+  height:96px;
+  position:relative;
+  overflow:hidden;
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+.profile-banner::before,.profile-banner::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.profile-service,.profile-level{
+  position:relative;z-index:2;
+  font:800 9px monospace;letter-spacing:1.3px;color:#d9f4ff;
+  padding:6px 8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);
+}
+.discord-banner{background:radial-gradient(circle at 70% 10%,rgba(171,105,255,.34),transparent 38%),linear-gradient(135deg,#15122b,#1a2234 55%,#08111c)}
+.discord-banner::after{background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(188,129,255,.07) 14px 15px)}
+.spotify-banner{background:radial-gradient(circle at 75% 20%,rgba(72,230,145,.25),transparent 36%),linear-gradient(135deg,#071c16,#0a3024 55%,#07120f)}
+.spotify-banner::after{background:linear-gradient(90deg,transparent,rgba(99,247,166,.12),transparent);transform:translateX(-100%);animation:scanline 3s linear infinite}
+.roblox-banner{background:radial-gradient(circle at 78% 15%,rgba(91,160,255,.34),transparent 38%),linear-gradient(135deg,#091526,#152942 55%,#070d16)}
+.roblox-banner::after{background:linear-gradient(115deg,transparent 45%,rgba(132,200,255,.18) 46% 48%,transparent 49%)}
+.profile-live-dot{
+  width:8px;height:8px;border-radius:50%;background:#8b9bab;
+  box-shadow:0 0 0 4px rgba(126,148,168,.1);
+  position:relative;z-index:2;margin-top:3px;
+}
+.profile-live-dot.live{background:#74f0a6;box-shadow:0 0 12px #74f0a6,0 0 0 4px rgba(116,240,166,.12)}
+.profile-orbit{position:absolute;right:22px;bottom:12px;font-size:34px;color:rgba(190,139,255,.35);transform:rotate(20deg)}
+.profile-scan{position:absolute;right:15px;bottom:12px;width:62px;height:1px;background:#80caff;box-shadow:0 0 14px #80caff;animation:scanline 2.8s linear infinite}
+@keyframes scanline{to{transform:translateX(320px)}}
+.profile-body{position:relative;padding:0 15px 13px;min-height:145px}
+.profile-avatar{
+  width:76px;height:76px;position:relative;margin-top:-38px;
+  border-radius:50%;overflow:hidden;background:#111c28;
+  border:5px solid #09111b;box-shadow:0 0 0 1px rgba(129,210,255,.32);
+  display:grid;place-items:center;
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.discord-avatar img{object-position:50% 20%}
+.spotify-avatar{border-radius:16px;background:#0d241a}
+.roblox-avatar{background:radial-gradient(circle,#dfe9f4,#8996a3)}
+.profile-avatar .spotify-fallback,.profile-avatar .roblox-fallback{font-size:32px;color:#83f0b0}
+.roblox-fallback{color:#86c2ff!important}
+.avatar-status{
+  position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;
+  background:#7e8791;border:3px solid #09111b;
+}
+.avatar-status.online{background:#73e8a1;box-shadow:0 0 9px #73e8a1}
+.profile-more{
+  position:absolute;right:14px;top:10px;border:0;background:transparent;color:#8aa5b7;
+  font:900 16px monospace;letter-spacing:1px;cursor:none;
+}
+.profile-copy{margin-top:9px}
+.profile-copy h3{margin:0;color:#eef8ff;font:800 18px system-ui;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-copy h3 span{color:#83d9ff;font-size:12px}
+.profile-copy p{margin:3px 0 9px;color:#8fa7b7;font:11px monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-state{display:flex;gap:6px;align-items:center;color:#9cc7dc;font:800 8px monospace;letter-spacing:.5px}
+.profile-state i{font-style:normal;color:#76d5ff}
+.spotify-state i{color:#72e8a1}
+.profile-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.profile-tags span{font:700 7px monospace;color:#7795a7;border:1px solid rgba(139,178,199,.14);padding:5px 6px}
+.profile-footer{
+  position:absolute;bottom:0;left:0;right:0;height:42px;padding:0 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.06);background:rgba(1,5,9,.34);
+  font:700 8px monospace;color:#7894a5;
+}
+.profile-footer a{color:#87d8ff;text-decoration:none;letter-spacing:.5px}
+.spotify-profile-card .profile-footer a{color:#83eeb1}
+.spotify-progress-card{height:4px;border-radius:99px;background:#0c2419;overflow:hidden;margin-top:13px}
+.spotify-progress-card span{display:block;height:100%;width:0;background:linear-gradient(90deg,#45cb7e,#98ffc4);box-shadow:0 0 12px #61e998;transition:width .8s}
+.spotify-wave{position:relative;z-index:2;display:flex;gap:3px;align-items:center;height:26px}
+.spotify-wave i{width:3px;height:9px;background:#74e8a1;box-shadow:0 0 9px rgba(116,232,161,.5);animation:wave .7s ease-in-out infinite alternate}
+.spotify-wave i:nth-child(2){animation-delay:.12s;height:18px}.spotify-wave i:nth-child(3){animation-delay:.28s;height:13px}.spotify-wave i:nth-child(4){animation-delay:.4s;height:21px}
+@keyframes wave{to{transform:scaleY(.35);opacity:.55}}
+.cosmo-microbar{
+  position:relative;z-index:12;display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;
+}
+.cosmo-microbar button{
+  border:1px solid rgba(109,207,255,.17);background:rgba(5,14,23,.7);color:#88d9ff;
+  padding:8px 10px;font:800 8px monospace;letter-spacing:.8px;cursor:none;
+  transition:.18s;
+}
+.cosmo-microbar button:hover{transform:translateY(-3px);border-color:#6dd8ff;box-shadow:0 8px 22px rgba(35,166,255,.12)}
+@media(max-width:900px){.profile-card-grid{grid-template-columns:1fr;max-width:520px}.profile-live-card{min-height:270px}}
