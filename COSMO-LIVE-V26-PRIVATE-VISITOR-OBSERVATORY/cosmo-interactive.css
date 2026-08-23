@@ -1,0 +1,82 @@
+
+/* Rich backgrounds for each profile card */
+.profile-live-card::before{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;opacity:.9;
+}
+.discord-profile-card::before{
+  background:
+    radial-gradient(circle at 85% 16%,rgba(175,110,255,.25),transparent 25%),
+    linear-gradient(125deg,transparent 0 44%,rgba(147,92,255,.09) 45% 46%,transparent 47%),
+    repeating-linear-gradient(0deg,transparent 0 22px,rgba(167,122,255,.035) 23px 24px);
+}
+.spotify-profile-card::before{
+  background:
+    radial-gradient(circle at 75% 30%,rgba(68,240,151,.16),transparent 26%),
+    linear-gradient(90deg,rgba(57,190,121,.05),transparent 55%),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(95,235,156,.035) 29px 30px);
+}
+.roblox-profile-card::before{
+  background:
+    radial-gradient(circle at 78% 28%,rgba(86,166,255,.2),transparent 25%),
+    linear-gradient(145deg,transparent 0 52%,rgba(101,177,255,.08) 53% 54%,transparent 55%),
+    repeating-linear-gradient(45deg,transparent 0 18px,rgba(103,174,255,.035) 19px 20px);
+}
+.profile-live-card::after{
+  content:"";
+  position:absolute;left:-20%;top:-60%;width:55%;height:230%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
+  transform:rotate(22deg);
+  animation:cardShine 8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes cardShine{
+  0%,45%{transform:translateX(-110%) rotate(22deg)}
+  65%,100%{transform:translateX(360%) rotate(22deg)}
+}
+.profile-live-card > *{position:relative;z-index:1}
+
+/* Small COSMO info panels */
+.cosmo-modal-backdrop{
+  position:fixed;inset:0;z-index:1000001;
+  display:grid;place-items:center;padding:20px;
+  background:rgba(1,5,12,.52);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:.22s;
+}
+.cosmo-modal-backdrop.open{opacity:1;visibility:visible}
+.cosmo-modal{
+  width:min(420px,calc(100vw - 40px));
+  padding:28px;
+  position:relative;
+  border:1px solid rgba(118,214,255,.35);
+  background:
+    radial-gradient(circle at 85% 12%,rgba(81,156,255,.15),transparent 30%),
+    linear-gradient(145deg,rgba(9,20,34,.98),rgba(2,7,14,.99));
+  box-shadow:0 30px 100px rgba(0,0,0,.7),0 0 45px rgba(55,167,255,.12);
+  transform:translateY(15px) scale(.98);transition:.22s;
+}
+.cosmo-modal-backdrop.open .cosmo-modal{transform:translateY(0) scale(1)}
+.cosmo-modal-close{
+  position:absolute;right:10px;top:8px;border:0;background:none;
+  color:#8ccde9;font-size:24px;cursor:none;
+}
+.cosmo-modal-icon{font-size:34px;color:#85dfff;text-shadow:0 0 20px rgba(84,197,255,.5)}
+.cosmo-modal-kicker{margin-top:12px;color:#638fa7;font:800 9px monospace;letter-spacing:2px}
+.cosmo-modal h2{margin:7px 0;color:#e7f8ff;font:800 24px system-ui}
+.cosmo-modal p{margin:0;color:#a6bfce;font:13px/1.7 system-ui}
+.cosmo-modal-meta{
+  margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.08);
+  color:#76c6e9;font:800 9px monospace;letter-spacing:.8px;
+}
+.ambient-sound-toggle{
+  position:fixed;right:18px;bottom:18px;z-index:100000;
+  display:flex;gap:7px;align-items:center;
+  border:1px solid rgba(111,209,255,.24);
+  background:rgba(4,13,22,.84);color:#8bdcff;
+  padding:9px 11px;font:800 8px monospace;letter-spacing:.7px;
+  backdrop-filter:blur(10px);cursor:none;
+}
+.ambient-sound-toggle i{font-style:normal;color:#708999}
+.ambient-sound-toggle.on{border-color:rgba(108,235,187,.55);box-shadow:0 0 22px rgba(80,226,166,.14)}
+.ambient-sound-toggle.on i{color:#77e6ad}

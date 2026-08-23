@@ -1,0 +1,24 @@
+
+:root{--c:#57c8ff;--c2:#1f7ea8;--bg:#02070c;--line:rgba(87,200,255,.22)}
+#cosmo-vfx{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.cosmo-star{position:absolute;width:2px;height:2px;background:#b8ecff;border-radius:50%;box-shadow:0 0 9px var(--c);animation:drift linear infinite}
+@keyframes drift{from{transform:translate3d(0,105vh,0);opacity:0}10%{opacity:.8}to{transform:translate3d(0,-10vh,0);opacity:0}}
+.cosmo-live-panel{border-radius:12px;overflow:hidden;transition:.25s;animation:panelIn .7s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:none}}
+.cosmo-live-panel:hover{box-shadow:0 0 0 1px rgba(87,200,255,.22),0 20px 70px rgba(0,0,0,.75)}
+.live-head{background:linear-gradient(90deg,rgba(22,86,120,.32),transparent)}
+.live-row{transition:.2s;cursor:default}.live-row:hover{background:rgba(87,200,255,.07);padding-left:17px}
+.cosmo-live-panel .live-actions{display:flex;border-top:1px solid var(--line)}
+.cosmo-live-panel .live-actions a{flex:1}.live-actions button{background:#07151d;color:#6cd1ff;border:0;width:42px;cursor:pointer}
+.cosmo-live-panel .cover{width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line);float:right;margin-left:8px}
+.cosmo-dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9998;display:flex;gap:8px;padding:9px;border:1px solid var(--line);border-radius:16px;background:rgba(2,8,13,.86);backdrop-filter:blur(16px);box-shadow:0 15px 60px rgba(0,0,0,.5)}
+.cosmo-dock button{width:44px;height:38px;border:1px solid rgba(87,200,255,.12);border-radius:10px;background:#07131b;color:#8bd8ff;cursor:pointer;font-size:16px;transition:.18s}
+.cosmo-dock button:hover{transform:translateY(-4px) scale(1.05);background:#0d2633;border-color:var(--c)}
+.cosmo-modal{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.cosmo-modal.show{display:grid}.modal-card{width:min(600px,90vw);max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#07121a,#02070c);padding:24px;box-shadow:0 30px 100px #000}
+.modal-card h2{color:#78d6ff;margin:0 0 10px}.modal-card p,.modal-card li{color:#91adbb;font-size:13px;line-height:1.7}.modal-card button{padding:10px 14px;border:1px solid var(--line);background:#081923;color:#8cd9ff;cursor:pointer;border-radius:8px}
+.cosmo-progress{height:4px;background:#07151d;margin-top:8px;border-radius:9px;overflow:hidden}.cosmo-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#248cc1,#83ddff);transition:width .8s}
+.cosmo-click{position:fixed;width:9px;height:9px;border:1px solid #9de6ff;border-radius:50%;pointer-events:none;z-index:20000;animation:clickPulse .7s ease-out forwards}
+@keyframes clickPulse{to{transform:scale(8);opacity:0}}
+.cosmo-status-strip{position:fixed;left:14px;bottom:14px;z-index:9997;font:10px monospace;color:#7fcff5;opacity:.75}
+@media(max-width:700px){.cosmo-live-panel{right:10px;top:65px;width:min(310px,calc(100vw - 20px))}.cosmo-dock{bottom:10px}}

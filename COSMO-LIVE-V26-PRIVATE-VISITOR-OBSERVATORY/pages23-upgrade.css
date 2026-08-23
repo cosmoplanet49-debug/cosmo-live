@@ -1,0 +1,66 @@
+
+/* PAGE 02 — PERSONAL SYSTEM: rebuilt as a premium identity console */
+#profile{position:relative;padding-top:120px;padding-bottom:120px}
+#profile:before{content:"";position:absolute;inset:40px 0;background:
+ radial-gradient(circle at 10% 25%,rgba(88,196,255,.12),transparent 28%),
+ radial-gradient(circle at 88% 70%,rgba(156,100,255,.11),transparent 30%);pointer-events:none}
+#profile .section-head{position:relative}
+#profile .section-head b{letter-spacing:.16em}
+#profile .grid{position:relative;display:grid;grid-template-columns:1.15fr .9fr .9fr 1fr;gap:16px}
+#profile .card{min-height:330px!important;padding:24px!important;border:1px solid rgba(124,221,255,.16)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(10,22,36,.92),rgba(3,9,16,.96))!important;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.25);transition:.3s ease}
+#profile .card:hover{transform:translateY(-8px) scale(1.01);border-color:rgba(130,223,255,.42)!important;box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 30px rgba(93,204,255,.09)}
+#profile .card:after{content:"";position:absolute;width:180px;height:180px;right:-65px;bottom:-70px;border-radius:50%;background:radial-gradient(circle,rgba(95,205,255,.14),transparent 68%);pointer-events:none}
+#profile .identity{background:radial-gradient(circle at 85% 10%,rgba(86,199,255,.16),transparent 35%),linear-gradient(145deg,#0b2031,#050a12)!important}
+#profile .stats{background:radial-gradient(circle at 90% 10%,rgba(139,105,255,.13),transparent 35%),linear-gradient(145deg,#111027,#060913)!important}
+#profile .hobbies{background:radial-gradient(circle at 90% 10%,rgba(84,235,181,.12),transparent 35%),linear-gradient(145deg,#071b17,#050b0c)!important}
+#profile .status-card{background:radial-gradient(circle at 90% 10%,rgba(255,180,98,.12),transparent 35%),linear-gradient(145deg,#18140d,#080909)!important}
+#profile .icon{font-size:28px!important;width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:rgba(116,215,255,.09);border:1px solid rgba(130,220,255,.14);margin-bottom:20px}
+#profile small{letter-spacing:2px}
+#profile .stat{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+#profile .stat:last-child{border-bottom:0}
+#profile .hobby{padding:10px 12px!important;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);transition:.2s}
+#profile .hobby:hover{transform:translateX(5px);border-color:rgba(128,226,255,.28)}
+#profile .status-line{margin-top:18px;padding:10px;border-radius:12px;background:rgba(255,255,255,.035)}
+#profile .status-line span{animation:personalPulse 1.8s infinite}
+@keyframes personalPulse{50%{box-shadow:0 0 0 7px rgba(104,224,163,0)}}
+
+/* extra personal console injected into page 02 */
+.personal-command-deck{grid-column:1/-1;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;margin-top:4px}
+.personal-command-deck .pnode{min-height:120px;padding:18px;border-radius:19px;border:1px solid rgba(132,222,255,.12);background:linear-gradient(145deg,rgba(7,17,28,.9),rgba(3,7,13,.96));cursor:pointer;transition:.25s}
+.personal-command-deck .pnode:hover{transform:translateY(-5px);border-color:rgba(125,224,255,.4)}
+.personal-command-deck .pnode strong{display:block;font:900 11px monospace;letter-spacing:1.5px;color:#eaf8ff;margin-top:9px}
+.personal-command-deck .pnode span{font-size:25px}
+.personal-command-deck .pnode small{display:block;margin-top:7px;color:#7390a0;letter-spacing:.8px}
+.personal-command-deck .wide{background:radial-gradient(circle at 85% 10%,rgba(86,195,255,.14),transparent 38%),linear-gradient(145deg,rgba(8,25,39,.95),rgba(4,8,14,.98))}
+
+/* PAGE 03 — THE COSMO FILE: cinematic */
+#about{position:relative;min-height:75vh;display:grid;align-content:center;overflow:hidden;padding-top:110px!important;padding-bottom:110px!important}
+#about:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 18% 45%,rgba(74,190,255,.18),transparent 28%),
+ radial-gradient(circle at 76% 32%,rgba(155,102,255,.13),transparent 30%),
+ linear-gradient(180deg,transparent,rgba(5,8,16,.35));pointer-events:none}
+#about:after{content:"CS";position:absolute;right:5%;bottom:-13%;font:900 clamp(180px,32vw,520px)/1 system-ui;color:rgba(116,210,255,.035);pointer-events:none}
+#about .section-head,#about .about-content{position:relative;z-index:1}
+#about .about-content{display:grid!important;grid-template-columns:1.15fr .85fr;gap:55px;align-items:end;max-width:1180px}
+#about h2{font-size:clamp(56px,9vw,132px)!important;line-height:.84!important;letter-spacing:-.055em}
+#about h2 em{font-style:normal;background:linear-gradient(90deg,#7edfff,#b99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#about p{max-width:570px;font-size:18px!important;line-height:1.9!important;padding:24px;border-left:2px solid rgba(126,220,255,.42);background:rgba(6,15,25,.34);backdrop-filter:blur(10px);border-radius:0 20px 20px 0}
+.cosmo-file-chips{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.cosmo-file-chips button{padding:10px 13px;border-radius:999px;border:1px solid rgba(128,221,255,.16);background:rgba(8,19,31,.72);color:#a9e8ff;font:800 9px monospace;letter-spacing:1px;cursor:pointer;transition:.2s}
+.cosmo-file-chips button:hover{transform:translateY(-2px);border-color:#8cdfff}
+
+/* DREAM MODE: real dreamy full-page effect */
+#cosmo-dream-v2{position:fixed;inset:0;z-index:2147480000;display:none;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,rgba(23,12,49,.24),rgba(7,30,63,.18),rgba(32,8,44,.18));backdrop-filter:blur(1px)}
+#cosmo-dream-v2.on{display:block;animation:dreamIn 1.1s ease both}
+@keyframes dreamIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.dream-cloud{position:absolute;width:45vw;height:45vw;min-width:350px;min-height:350px;border-radius:50%;filter:blur(60px);opacity:.24;animation:dreamDrift var(--dur) ease-in-out infinite alternate}
+@keyframes dreamDrift{to{transform:translate(var(--dx),var(--dy)) scale(1.22)}}
+.dream-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#f1e9ff;box-shadow:0 0 14px #d7b7ff;animation:dreamTwinkle var(--d) ease-in-out infinite alternate}
+@keyframes dreamTwinkle{to{transform:translateY(-28px) scale(1.7);opacity:.2}}
+.dream-whisper{position:fixed;z-index:2147480001;left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(650px,90vw);text-align:center;color:#f6f0ff;font:900 clamp(14px,2vw,23px) system-ui;letter-spacing:.22em;text-shadow:0 0 30px rgba(205,167,255,.75)}
+.dream-whisper.on{display:block;animation:whisper 5s ease both}
+@keyframes whisper{0%{opacity:0;transform:translate(-50%,-42%);letter-spacing:.45em}22%,72%{opacity:1;transform:translate(-50%,-50%);letter-spacing:.22em}100%{opacity:0;transform:translate(-50%,-58%)}}
+body.cosmo-dream-v2{filter:saturate(1.18) contrast(.98)}
+body.cosmo-dream-v2 .profile-live-card,body.cosmo-dream-v2 .card{box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 45px rgba(180,130,255,.14)!important}
+@media(max-width:900px){#profile .grid{grid-template-columns:1fr 1fr}.personal-command-deck{grid-template-columns:1fr 1fr}#about .about-content{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){#profile .grid{grid-template-columns:1fr}.personal-command-deck{grid-template-columns:1fr}}

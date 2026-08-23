@@ -1,0 +1,12 @@
+
+.cosmo-top-live{position:relative;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1180px;margin:26px auto 10px;padding:0 22px}
+.top-live-card{min-height:175px;background:linear-gradient(145deg,rgba(5,13,23,.96),rgba(3,7,13,.9));border:1px solid rgba(115,190,255,.24);border-radius:14px;box-shadow:0 18px 55px rgba(0,0,0,.35);padding:15px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.top-live-card:hover{transform:translateY(-6px);box-shadow:0 25px 70px rgba(0,0,0,.55);border-color:#66cfff}
+.discord-card{border-color:rgba(170,82,255,.42)}.spotify-card{border-color:rgba(67,220,141,.42)}.roblox-card{border-color:rgba(73,150,255,.42)}
+.tl-head{display:flex;align-items:center;gap:9px;font:700 11px monospace;letter-spacing:1px;color:#dceeff}.tl-icon{font-size:20px}.spotify-card .tl-icon{color:#4be389}.discord-card .tl-icon{color:#b678ff}.roblox-card .tl-icon{color:#70b4ff}.tl-head em{margin-left:auto;font:700 8px monospace;padding:6px 8px;border-radius:99px;background:rgba(68,218,136,.1);color:#6fe0a4;border:1px solid rgba(68,218,136,.15)}
+.tl-main{display:flex;gap:13px;align-items:center;padding:17px 2px 12px}.tl-main strong{display:block;font:700 18px system-ui;color:#e8f5ff}.tl-main small{display:block;color:#91a7b5;margin-top:5px;font:11px monospace}.tl-main p{margin:7px 0 0;color:#7591a2;font:9px monospace}
+.tl-orb{width:68px;height:68px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;font:800 21px system-ui;color:#d7c5ff;border:2px solid #9d5cff;background:radial-gradient(circle,#241743,#070b16 60%);box-shadow:0 0 25px rgba(159,82,255,.55)}
+.tl-cover,.tl-avatar{width:68px;height:68px;object-fit:cover;border-radius:10px;background:#09131d;border:1px solid rgba(255,255,255,.12)}.tl-avatar{border-radius:50%;border-color:#4e9fff}
+.tl-progress{height:4px;background:#101e29;border-radius:99px;overflow:hidden;margin-top:12px}.tl-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#44dc8a,#9affc8);transition:width .8s}
+.tl-actions{border-top:1px solid rgba(255,255,255,.07);padding-top:10px}.tl-actions a{font:700 9px monospace;letter-spacing:.8px;color:#8dd8ff;text-decoration:none;cursor:pointer}.spotify-card .tl-actions a{color:#7fe9ad}
+@media(max-width:900px){.cosmo-top-live{grid-template-columns:1fr;max-width:560px}.top-live-card{min-height:auto}}

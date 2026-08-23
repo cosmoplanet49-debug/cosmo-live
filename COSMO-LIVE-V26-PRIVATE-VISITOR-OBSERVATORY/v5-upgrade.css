@@ -1,0 +1,33 @@
+
+/* V5 — Calm ambient music + enhanced celestial effects */
+#cosmo-unified-dock{gap:9px!important}
+#cosmo-music-unified{min-width:130px!important}
+#cosmo-music-unified.playing{border-color:rgba(151,226,255,.55)!important;box-shadow:0 0 0 4px rgba(98,205,255,.06),0 0 28px rgba(111,214,255,.16)!important}
+#cosmo-music-unified.playing:before{content:"";width:6px;height:6px;border-radius:50%;background:#8fe6ff;margin-right:7px;box-shadow:0 0 12px #8fe6ff;animation:musicPulse 1.4s ease-in-out infinite}
+@keyframes musicPulse{50%{transform:scale(1.6);opacity:.35}}
+
+/* Star shower: full-screen multi-layer meteor event */
+#cosmo-star-shower{z-index:2147482400!important}
+#cosmo-star-shower.on{background:radial-gradient(circle at 50% 45%,rgba(95,181,255,.025),transparent 55%)}
+.shooting-star{height:2px!important;width:var(--len,190px)!important;transform:rotate(-28deg)!important;filter:drop-shadow(0 0 10px rgba(145,225,255,.95))!important}
+.shooting-star:before{content:"";position:absolute;left:0;top:-1px;width:55%;height:4px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(161,220,255,.25));filter:blur(1px)}
+.shooting-star:after{width:9px!important;height:9px!important;top:-4px!important;box-shadow:0 0 22px #d8f5ff,0 0 45px rgba(109,204,255,.7)!important}
+.shooting-star.gold{background:linear-gradient(90deg,transparent,rgba(255,225,159,.98))!important;filter:drop-shadow(0 0 10px rgba(255,217,137,.8))!important}
+.shooting-star.gold:after{background:#fff7d7!important;box-shadow:0 0 22px #ffe5a5!important}
+.star-burst{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(191,234,255,.7);animation:burst .75s ease-out forwards}
+@keyframes burst{from{transform:scale(.1);opacity:1;box-shadow:0 0 8px rgba(180,231,255,.8)}to{transform:scale(3);opacity:0;box-shadow:0 0 35px rgba(180,231,255,0)}}
+#cosmo-shower-label{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:2147483002;display:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(166,226,255,.16);background:rgba(4,14,26,.7);backdrop-filter:blur(12px);color:#d9f5ff;font:800 9px monospace;letter-spacing:2px;pointer-events:none}
+#cosmo-star-shower.on~#cosmo-shower-label,#cosmo-shower-label.on{display:block}
+
+/* Page 02 more depth */
+#profile .card{background-image:linear-gradient(145deg,rgba(10,23,38,.95),rgba(3,8,15,.98))!important}
+#profile .card:before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(131,223,255,.45),transparent);opacity:.7}
+#profile .personal-command-deck{margin-top:10px!important}
+#profile .pnode strong{color:#dff8ff!important}
+
+/* Void Memory extra upgrades */
+#void-memory .vm-card{cursor:pointer}
+#void-memory .vm-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,transparent,rgba(108,211,255,.65),transparent);opacity:0;transition:.25s}
+#void-memory .vm-card:hover:before{opacity:1}
+.vm-card .vm-progress{height:4px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.05);overflow:hidden}
+.vm-card .vm-progress i{display:block;height:100%;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,#6ed8ff,#9f8cff);box-shadow:0 0 14px rgba(115,211,255,.35)}

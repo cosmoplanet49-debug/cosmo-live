@@ -1,0 +1,21 @@
+{
+  "name": "cosmo-live",
+  "version": "24.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COSMO personal live website with Discord presence, Spotify and Roblox integrations.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "test": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "dependencies": {
+    "discord.js": "^14.22.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

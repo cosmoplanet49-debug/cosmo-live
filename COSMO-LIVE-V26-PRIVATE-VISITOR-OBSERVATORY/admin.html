@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>COSMO // PRIVATE VISITOR OBSERVATORY</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="login" class="panel login-panel">
+      <div class="eyebrow">COSMO // PRIVATE SYSTEM</div>
+      <h1>VISITOR <span>OBSERVATORY</span></h1>
+      <p>This dashboard is not linked from the public website. Enter your private admin key to view statistics.</p>
+      <form id="loginForm">
+        <input id="adminKey" type="password" autocomplete="current-password" placeholder="Private admin key" required>
+        <button type="submit">UNLOCK OBSERVATORY</button>
+      </form>
+      <div id="loginError" class="error"></div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <header>
+        <div>
+          <div class="eyebrow">COSMO // OWNER ONLY</div>
+          <h1>VISITOR <span>OBSERVATORY</span></h1>
+        </div>
+        <button id="logout" class="ghost">LOCK</button>
+      </header>
+
+      <div class="stats">
+        <article><small>TOTAL VISITS</small><strong id="totalVisits">—</strong><span>all recorded page visits</span></article>
+        <article><small>UNIQUE VISITORS</small><strong id="uniqueVisitors">—</strong><span>approximate browser-based uniques</span></article>
+        <article><small>VISITS TODAY</small><strong id="todayVisits">—</strong><span id="todayLabel">today</span></article>
+        <article><small>ONLINE NOW</small><strong id="onlineNow">—</strong><span>active in the last 5 minutes</span></article>
+      </div>
+
+      <section class="panel chart-panel">
+        <div class="section-title"><b>24-HOUR ACTIVITY</b><span id="lastUpdated">WAITING…</span></div>
+        <div id="hours" class="hours"></div>
+      </section>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

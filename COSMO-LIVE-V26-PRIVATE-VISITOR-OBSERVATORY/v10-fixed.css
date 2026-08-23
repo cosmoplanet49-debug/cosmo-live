@@ -1,0 +1,56 @@
+
+/* V10 HARD FIX — one reliable menu, no floating song box, cinematic star sequence */
+.player,#player,.dock a[href="#music"],.music-box,.floating-music,.moving-music,
+#cosmo-music-unified,#cosmo-unified-dock,[class*="music-float"],[class*="moving-music"]{
+  display:none!important;
+}
+
+/* Better menu button */
+#cosmo-top-menu-btn{width:58px!important;height:58px!important;border-radius:21px!important}
+#cosmo-top-menu-btn:before{content:"";position:absolute;inset:-70%;background:conic-gradient(transparent,rgba(170,240,255,.26),transparent 26%);animation:v10spin 6s linear infinite}
+#cosmo-top-menu-btn:after{content:"";position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(210,248,255,.10)}
+.cosmo-hamburger{position:relative;z-index:2}
+@keyframes v10spin{to{rotate:360deg}}
+
+#cosmo-top-panel{overflow:hidden!important}
+#cosmo-top-panel:after{content:"";position:absolute;inset:auto 12px 10px 12px;height:1px;background:linear-gradient(90deg,transparent,#a8efff,transparent);opacity:.35}
+.ctp-action{min-height:76px!important}
+.ctp-action:hover{box-shadow:0 12px 35px rgba(66,186,255,.10)}
+.ctp-action .ico{font-size:21px!important}
+
+/* V10 star */
+#cosmo-v10-star{position:fixed;right:34px;bottom:92px;width:58px;height:58px;z-index:2147483647;border:0;background:transparent;cursor:pointer;display:none;place-items:center;filter:drop-shadow(0 0 15px rgba(255,255,255,.95));animation:v10float 5.5s ease-in-out infinite}
+#cosmo-v10-star.show{display:grid}
+#cosmo-v10-star:hover{scale:1.15}
+#cosmo-v10-star .core{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 24px #d9f7ff,0 0 52px #9edfff;animation:v10blink 1.5s ease-in-out infinite}
+#cosmo-v10-star i{position:absolute;width:2px;height:42px;background:linear-gradient(transparent,#fff,transparent);border-radius:99px;box-shadow:0 0 10px #fff}
+#cosmo-v10-star i:nth-child(1){rotate:0deg}#cosmo-v10-star i:nth-child(2){rotate:45deg}#cosmo-v10-star i:nth-child(3){rotate:90deg}#cosmo-v10-star i:nth-child(4){rotate:135deg}
+#cosmo-v10-star b{position:absolute;width:43px;height:43px;border:1px dashed rgba(220,249,255,.55);border-radius:50%;animation:v10spin 8s linear infinite}
+@keyframes v10float{0%,100%{translate:0 0}25%{translate:-14px -20px}55%{translate:10px -31px}80%{translate:20px -8px}}
+@keyframes v10blink{50%{scale:1.5;filter:brightness(1.7)}}
+
+/* Supernova */
+#cosmo-v10-nova{position:fixed;z-index:2147483647;width:12px;height:12px;border-radius:50%;background:#fff;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 25px #fff,0 0 80px #c7f1ff;animation:v10nova 1.3s ease-out forwards}
+#cosmo-v10-nova:before,#cosmo-v10-nova:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:360px;background:linear-gradient(transparent,#fff,transparent);transform:translate(-50%,-50%);box-shadow:0 0 22px #d7f7ff}
+#cosmo-v10-nova:after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes v10nova{0%{scale:.1;opacity:1}42%{scale:16;opacity:1}100%{scale:30;opacity:0}}
+
+/* Galaxy scene */
+#cosmo-v10-galaxy{position:fixed;inset:0;z-index:2147483646;display:none;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(87,53,185,.25),rgba(17,38,83,.15) 35%,rgba(0,0,0,.78) 100%)}
+#cosmo-v10-galaxy.show{display:block;animation:v10scene .7s ease both}
+#cosmo-v10-galaxy.hide{animation:v10fade 1.6s ease forwards}
+#cosmo-v10-galaxy .gcore{position:absolute;left:50%;top:50%;width:0;height:0;animation:v10arrive 1.9s cubic-bezier(.15,.9,.2,1) both}
+#cosmo-v10-galaxy .arm{position:absolute;left:50%;top:50%;width:470px;height:110px;transform-origin:0 50%;border-radius:50%;background:linear-gradient(90deg,rgba(203,247,255,.88),rgba(103,147,255,.48),rgba(130,65,255,.18),transparent 85%);filter:drop-shadow(0 0 18px rgba(132,205,255,.65));animation:v10arm 11s linear infinite}
+#cosmo-v10-galaxy .arm:nth-child(1){transform:rotate(0deg) skewY(-11deg)}
+#cosmo-v10-galaxy .arm:nth-child(2){transform:rotate(90deg) skewY(-11deg);animation-duration:14s}
+#cosmo-v10-galaxy .arm:nth-child(3){transform:rotate(180deg) skewY(-11deg);animation-duration:17s}
+#cosmo-v10-galaxy .arm:nth-child(4){transform:rotate(270deg) skewY(-11deg);animation-duration:13s}
+#cosmo-v10-galaxy .center{position:absolute;left:50%;top:50%;width:72px;height:72px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 5%,#dff8ff 12%,#a58dff 33%,rgba(99,73,230,.25) 60%,transparent 74%);box-shadow:0 0 35px #fff,0 0 115px #9d86ff,0 0 220px rgba(89,200,255,.4);animation:v10pulse 2s ease-in-out infinite}
+@keyframes v10scene{from{opacity:0}to{opacity:1}}@keyframes v10fade{to{opacity:0;filter:blur(5px) brightness(1.8)}}@keyframes v10arrive{0%{scale:.03;rotate:-170deg;filter:brightness(3) blur(5px)}50%{scale:1.25;rotate:10deg}100%{scale:1;rotate:0;filter:none}}@keyframes v10arm{to{rotate:360deg}}@keyframes v10pulse{50%{scale:1.2;filter:brightness(1.5)}}
+
+/* Dream message */
+#cosmo-v10-message{position:fixed;inset:0;z-index:2147483647;display:none;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(33,23,75,.12),rgba(0,0,0,.62))}
+#cosmo-v10-message.show{display:grid;animation:v10msgbg 6.6s ease both}
+#cosmo-v10-message .words{color:white;text-align:center;font:900 clamp(30px,6vw,76px)/1.1 Georgia,serif;letter-spacing:.07em;text-shadow:0 0 9px white,0 0 32px #c8eeff,0 0 90px #9a82ff;animation:v10words 6.2s ease both}
+#cosmo-v10-message .words small{display:block;margin-top:20px;font:500 12px monospace;letter-spacing:4px;color:#c9f4ff}
+@keyframes v10msgbg{0%{opacity:0}18%,76%{opacity:1}100%{opacity:0}}@keyframes v10words{0%{opacity:0;translate:0 35px;filter:blur(16px);scale:.9}22%{opacity:1;translate:0 0;filter:none;scale:1}78%{opacity:1}100%{opacity:0;translate:0 -15px;filter:blur(10px)}}

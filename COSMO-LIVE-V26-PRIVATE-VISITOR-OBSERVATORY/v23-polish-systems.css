@@ -1,0 +1,212 @@
+
+/* ==========================================================
+   COSMO V23 — POLISH + SYSTEMS
+   Stable additive layer: clearer hierarchy, better navigation,
+   safer spacing, stronger responsive behavior.
+   ========================================================== */
+
+html{scroll-behavior:smooth}
+
+body{
+  overflow-x:hidden;
+}
+
+/* Keep all major sections in normal document flow. */
+main > section{
+  position:relative;
+  isolation:isolate;
+}
+
+/* A compact section navigator instead of more floating cards. */
+.v23-section-nav{
+  position:fixed;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:8px;
+  border:1px solid rgba(121,201,242,.18);
+  border-radius:14px;
+  background:rgba(5,12,19,.76);
+  backdrop-filter:blur(12px);
+}
+
+.v23-section-nav a{
+  width:11px;height:11px;border-radius:50%;
+  border:1px solid rgba(121,201,242,.42);
+  background:rgba(121,201,242,.08);
+  transition:.2s ease;
+}
+
+.v23-section-nav a:hover,
+.v23-section-nav a.active{
+  transform:scale(1.28);
+  background:#79c9f2;
+  box-shadow:0 0 15px rgba(121,201,242,.65);
+}
+
+.v23-section-nav .v23-tip{
+  position:absolute;
+  right:28px;
+  top:50%;
+  transform:translateY(-50%);
+  width:max-content;
+  padding:8px 10px;
+  border:1px solid rgba(121,201,242,.15);
+  border-radius:8px;
+  background:#09131d;
+  color:#b8cbd7;
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s ease;
+}
+
+.v23-section-nav:hover .v23-tip{opacity:1}
+
+/* Section rhythm and visibility. */
+.v22-module-shell,
+.v20-dashboard,
+.about,
+.v191-observatory,
+.v191-identity,
+.v191-lab{
+  scroll-margin-top:90px;
+}
+
+.v22-module-shell{
+  box-shadow:0 18px 70px rgba(0,0,0,.16);
+}
+
+/* Give older page sections the same clean edge as V21/V22. */
+.about,
+.v191-observatory,
+.v191-identity,
+.v191-lab{
+  width:min(1180px,calc(100% - 32px));
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+/* Better readable paragraph width. */
+.about p,
+.v191-observatory p,
+.v191-identity p,
+.v191-lab p,
+.v22-note{
+  max-width:72ch;
+}
+
+/* Make buttons and links consistently interactive. */
+button,
+a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.v23-back-top{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  z-index:50;
+  width:42px;height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(121,201,242,.25);
+  border-radius:50%;
+  background:rgba(7,16,25,.86);
+  color:#d9eef8;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:.22s ease;
+  cursor:pointer;
+}
+
+.v23-back-top.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:none;
+}
+
+.v23-back-top:hover{
+  border-color:#79c9f2;
+  box-shadow:0 0 20px rgba(121,201,242,.2);
+}
+
+/* Module utility bar. */
+.v23-utility{
+  position:relative;
+  width:min(1180px,calc(100% - 32px));
+  margin:0 auto 18px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.v23-utility button{
+  padding:9px 12px;
+  border:1px solid rgba(121,201,242,.15);
+  border-radius:9px;
+  background:rgba(9,19,29,.74);
+  color:#aebfca;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+.v23-utility button:hover,
+.v23-utility button.active{
+  color:#e9f7fc;
+  border-color:rgba(121,201,242,.48);
+  background:rgba(121,201,242,.09);
+}
+
+.v23-focus .v22-card,
+.v23-focus .v20-module,
+.v23-focus .v191-sky-card,
+.v23-focus .v191-signal-card,
+.v23-focus .v191-id-card{
+  opacity:.32;
+  filter:saturate(.55);
+}
+
+.v23-focus .v23-highlight{
+  opacity:1 !important;
+  filter:none !important;
+  border-color:rgba(121,201,242,.6) !important;
+  box-shadow:0 0 0 1px rgba(121,201,242,.1),0 18px 50px rgba(0,0,0,.22);
+}
+
+/* Respect users who prefer less motion. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+@media(max-width:700px){
+  .v23-section-nav{
+    right:10px;
+    padding:6px;
+  }
+  .v23-section-nav .v23-tip{display:none}
+  .v23-back-top{
+    left:10px;
+    bottom:10px;
+  }
+  .about,
+  .v191-observatory,
+  .v191-identity,
+  .v191-lab{
+    width:calc(100% - 18px);
+  }
+}

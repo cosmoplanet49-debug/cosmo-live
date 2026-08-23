@@ -1,0 +1,32 @@
+
+html,body,a,button,input{cursor:none!important}
+.cosmo-cursor-dot,.cosmo-cursor-ring{
+  position:fixed;left:0;top:0;pointer-events:none;z-index:2147483647;
+  will-change:transform;
+}
+.cosmo-cursor-dot{
+  width:8px;height:8px;margin:-4px;border-radius:50%;
+  background:#bff2ff;box-shadow:0 0 10px #4fc8ff,0 0 22px rgba(44,171,255,.55);
+  transition:width .12s,height .12s,margin .12s,background .12s,box-shadow .12s;
+}
+.cosmo-cursor-ring{
+  width:28px;height:28px;margin:-14px;border-radius:50%;
+  border:1px solid rgba(106,213,255,.72);
+  box-shadow:0 0 18px rgba(52,183,255,.28);
+  transition:width .12s,height .12s,margin .12s,border-color .12s,box-shadow .12s;
+}
+.cosmo-cursor-dot.hover{width:12px;height:12px;margin:-6px;background:#8ee7ff}
+.cosmo-cursor-ring.hover{width:38px;height:38px;margin:-19px;border-color:#7de0ff;box-shadow:0 0 28px rgba(70,195,255,.45)}
+.cosmo-cursor-dot.click{transform:scale(.55)!important;background:#fff}
+.cosmo-cursor-ring.click{width:18px;height:18px;margin:-9px;border-color:#c9f7ff}
+.cosmo-blue-aura{
+  position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;
+  border:2px solid #55cfff;box-shadow:0 0 20px #27b8ff,0 0 55px rgba(39,184,255,.8);
+  pointer-events:none;z-index:2147483646;
+  animation:cosmoBluePop .7s cubic-bezier(.1,.75,.2,1) forwards;
+}
+@keyframes cosmoBluePop{
+  0%{transform:scale(.4);opacity:1}
+  55%{transform:scale(7);opacity:.65}
+  100%{transform:scale(12);opacity:0}
+}

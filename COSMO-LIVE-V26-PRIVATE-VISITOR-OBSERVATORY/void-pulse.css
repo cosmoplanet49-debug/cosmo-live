@@ -1,0 +1,75 @@
+
+/* VOID PULSE: click once = cosmic space mode, click again = normal COSMO mode */
+#void-pulse-space{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  opacity:0;
+  pointer-events:none;
+  overflow:hidden;
+  transition:opacity .65s ease;
+  background:
+    radial-gradient(circle at 20% 25%,rgba(98,64,255,.22),transparent 17%),
+    radial-gradient(circle at 78% 18%,rgba(44,141,255,.18),transparent 20%),
+    radial-gradient(circle at 55% 78%,rgba(196,66,255,.12),transparent 25%),
+    linear-gradient(145deg,#01030b 0%,#05051a 40%,#020b18 100%);
+}
+body.void-active #void-pulse-space{opacity:1}
+body.void-active::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.45) 100%);
+}
+.cosmo-starfield{position:absolute;inset:0}
+.cosmo-starfield i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:#e7f8ff;
+  box-shadow:0 0 7px rgba(129,218,255,.95);
+  animation:twinkle var(--d) ease-in-out infinite alternate;
+  animation-delay:var(--delay);
+}
+.cosmo-starfield i.big{
+  width:4px;height:4px;
+  background:#aeeaff;
+  box-shadow:0 0 16px #4fc9ff,0 0 32px rgba(97,95,255,.6);
+}
+@keyframes twinkle{to{opacity:.18;transform:scale(.45)}}
+.void-nebula{
+  position:absolute;width:58vw;height:58vw;border-radius:50%;
+  filter:blur(65px);opacity:.25;
+  animation:nebulaFloat 14s ease-in-out infinite alternate;
+}
+.nebula-a{left:-18vw;top:-22vw;background:#4430d6}
+.nebula-b{right:-20vw;bottom:-24vw;background:#0079cb;animation-delay:-6s}
+.nebula-c{left:32vw;top:35vh;width:36vw;height:36vw;background:#8922ad;animation-delay:-10s}
+@keyframes nebulaFloat{to{transform:translate(10vw,6vh) scale(1.15)}}
+.void-galaxy{
+  position:absolute;right:7vw;top:12vh;width:260px;height:120px;border-radius:50%;
+  border:1px solid rgba(137,211,255,.22);
+  box-shadow:0 0 35px rgba(94,141,255,.18),inset 0 0 35px rgba(138,83,255,.1);
+  transform:rotate(-22deg);
+  animation:galaxySpin 30s linear infinite;
+}
+.void-galaxy::before,.void-galaxy::after{
+  content:"";position:absolute;left:50%;top:50%;border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+.void-galaxy::before{width:90px;height:90px;background:radial-gradient(circle,#e9f9ff 0 2%,#7cbfff 3%,rgba(71,62,255,.2) 18%,transparent 60%);filter:blur(1px)}
+.void-galaxy::after{width:190px;height:55px;border-top:1px solid rgba(145,221,255,.32);border-bottom:1px solid rgba(119,98,255,.2)}
+@keyframes galaxySpin{to{transform:rotate(338deg)}}
+body.void-active .profile-live-card,
+body.void-active .cosmo-microbar button{
+  box-shadow:0 18px 70px rgba(0,0,0,.55),0 0 25px rgba(102,106,255,.12);
+}
+body.void-active #void-pulse-btn{
+  border-color:#8dbfff;
+  color:#e5f4ff;
+  background:rgba(44,58,140,.32);
+  box-shadow:0 0 22px rgba(81,164,255,.35);
+}
+body.void-active #void-pulse-btn span::after{content:" / ACTIVE";color:#87e7ff}
+.discord-profile-link{display:block;text-decoration:none;color:inherit}
+.discord-profile-link:hover{cursor:none}

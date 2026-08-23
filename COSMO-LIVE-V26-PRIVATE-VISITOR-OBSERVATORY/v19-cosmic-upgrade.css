@@ -1,0 +1,110 @@
+
+/* =========================================================
+   COSMO V19 — COSMIC EVOLUTION LAYER
+   Added on top of the original V18 project.
+   Existing systems, pages and tracker modules stay intact.
+   ========================================================= */
+
+:root{
+  --v19-cyan:#76d5ff;
+  --v19-blue:#3f86ff;
+  --v19-violet:#a47dff;
+  --v19-green:#43ef9c;
+}
+
+body{
+  background:
+    radial-gradient(circle at 15% 15%,rgba(39,117,255,.11),transparent 22%),
+    radial-gradient(circle at 85% 65%,rgba(111,64,255,.09),transparent 25%),
+    radial-gradient(circle at 50% 120%,rgba(23,168,255,.08),transparent 28%),
+    #01050a;
+}
+
+.v19-aurora{
+  position:fixed; inset:-30vh -20vw; pointer-events:none; z-index:-2;
+  background:
+    conic-gradient(from 180deg at 50% 50%,transparent,rgba(50,166,255,.08),transparent,rgba(132,80,255,.06),transparent);
+  filter:blur(55px);
+  animation:v19Aurora 22s linear infinite;
+}
+@keyframes v19Aurora{to{transform:rotate(360deg)}}
+
+.v19-hud{
+  position:fixed; left:18px; right:18px; top:88px; z-index:70;
+  display:flex; justify-content:space-between; gap:12px; pointer-events:none;
+  color:rgba(125,205,255,.38); font:7px 'Space Mono',monospace; letter-spacing:2px;
+  mix-blend-mode:screen;
+}
+
+header{
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+  backdrop-filter:blur(18px);
+}
+
+.hero{
+  isolation:isolate;
+}
+.hero:after{
+  content:""; position:absolute; inset:7% 10%; pointer-events:none; z-index:-1;
+  border:1px solid rgba(91,194,255,.07); border-radius:50%;
+  box-shadow:0 0 80px rgba(47,147,255,.07), inset 0 0 80px rgba(47,147,255,.03);
+  animation:v19Breath 7s ease-in-out infinite;
+}
+@keyframes v19Breath{
+  50%{transform:scale(1.035);opacity:.7}
+}
+
+.card,.extra-grid article,.core-card,.integration-grid article,
+.live-card,.timeline,.archive-clock,.hobby-grid div{
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease;
+}
+.card:hover,.extra-grid article:hover,.core-card:hover,.integration-grid article:hover,
+.live-card:hover,.timeline:hover,.hobby-grid div:hover{
+  transform:translateY(-5px);
+  border-color:rgba(101,208,255,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 35px rgba(61,165,255,.08);
+}
+
+.presence,.status-card{
+  position:relative;
+  overflow:hidden;
+}
+.presence:after,.status-card:after{
+  content:""; position:absolute; inset:-100% auto -100% -30%; width:20%;
+  background:linear-gradient(90deg,transparent,rgba(150,231,255,.18),transparent);
+  transform:rotate(20deg);
+  animation:v19Shine 6s ease-in-out infinite;
+}
+@keyframes v19Shine{
+  0%,70%,100%{left:-40%} 85%{left:120%}
+}
+
+/* Scan overlay */
+.v19-scan{
+  position:fixed;left:0;right:0;height:2px;top:-10px;z-index:9997;
+  pointer-events:none;background:linear-gradient(90deg,transparent,var(--v19-cyan),transparent);
+  box-shadow:0 0 25px var(--v19-cyan);opacity:0;
+}
+.v19-scan.active{opacity:1;animation:v19Scan 1.2s ease-in-out forwards}
+@keyframes v19Scan{0%{top:-5px}100%{top:105vh}}
+
+/* Status tint supplied by the tracker */
+body.v19-online .presence i{background:var(--v19-green)!important;box-shadow:0 0 18px var(--v19-green)!important}
+body.v19-idle .presence i{background:#ffc35e!important;box-shadow:0 0 18px #ffc35e!important}
+body.v19-dnd .presence i{background:#ff6173!important;box-shadow:0 0 18px #ff6173!important}
+body.v19-offline .presence i{background:#718092!important;box-shadow:0 0 18px #718092!important}
+
+body.v19-pulse .void-core{animation:v19CorePulse 1.1s ease-out}
+@keyframes v19CorePulse{
+  0%{filter:brightness(1);transform:scale(1)}
+  40%{filter:brightness(1.8);transform:scale(1.09);box-shadow:0 0 90px #63cfff}
+  100%{filter:brightness(1);transform:scale(1)}
+}
+
+@media(max-width:900px){
+  .v19-hud{display:none}
+  #v19-command{right:10px;top:auto;bottom:80px;width:190px}
+}
+@media(max-width:600px){
+  #v19-command{display:none}
+}

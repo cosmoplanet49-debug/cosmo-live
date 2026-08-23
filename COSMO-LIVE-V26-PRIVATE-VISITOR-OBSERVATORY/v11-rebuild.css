@@ -1,0 +1,63 @@
+
+/* V11 — REBUILT INTERACTIONS, AMBIENT SOUND, COMMAND BAR, NEW PAGE */
+
+#cosmo-ambient-toggle{
+ position:fixed;right:20px;bottom:22px;z-index:2147483647;
+ width:50px;height:50px;border-radius:17px;border:1px solid rgba(157,230,255,.22);
+ background:rgba(5,17,30,.88);color:#d9f8ff;cursor:pointer;
+ backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.35);
+ font-size:18px;transition:.25s;
+}
+#cosmo-ambient-toggle:hover{transform:translateY(-3px) scale(1.04)}
+#cosmo-ambient-toggle.on{box-shadow:0 0 28px rgba(133,224,255,.24),0 14px 40px rgba(0,0,0,.35)}
+#cosmo-ambient-label{
+ position:fixed;right:80px;bottom:36px;z-index:2147483647;
+ color:#9bc0ce;font:800 8px monospace;letter-spacing:1.5px;pointer-events:none;
+}
+
+/* Rebuilt bottom command bar */
+#cosmo-command-bar{
+ position:fixed!important;left:50%!important;bottom:18px!important;transform:translateX(-50%)!important;
+ z-index:2147483645!important;display:flex!important;align-items:center!important;gap:9px!important;
+ min-width:min(560px,calc(100vw - 130px));padding:9px 11px!important;
+ background:linear-gradient(145deg,rgba(6,17,31,.96),rgba(9,25,43,.92))!important;
+ border:1px solid rgba(140,224,255,.17)!important;border-radius:25px!important;
+ backdrop-filter:blur(22px)!important;box-shadow:0 20px 65px rgba(0,0,0,.42)!important;
+}
+#cosmo-command-bar button,.cosmo-bar-btn,#cosmo-bar-orb{
+ display:grid!important;place-items:center!important;cursor:pointer!important;
+ flex:1 1 0!important;min-width:48px!important;height:52px!important;
+ border-radius:17px!important;border:1px solid rgba(139,221,255,.10)!important;
+ background:rgba(255,255,255,.025)!important;color:#d8f8ff!important;
+ transition:transform .2s ease,background .2s ease,border-color .2s ease!important;
+}
+#cosmo-command-bar button:hover,.cosmo-bar-btn:hover,#cosmo-bar-orb:hover{
+ transform:translateY(-3px)!important;background:rgba(105,205,255,.09)!important;border-color:rgba(139,221,255,.34)!important;
+}
+.cosmo-command-active{background:rgba(102,207,255,.14)!important;border-color:rgba(151,232,255,.48)!important;box-shadow:0 0 20px rgba(102,207,255,.12)!important}
+
+/* smoother star and galaxy */
+#cosmo-v10-star{animation:v11float 7.5s cubic-bezier(.45,.02,.55,.98) infinite!important;transition:opacity .35s ease,transform .35s ease}
+@keyframes v11float{0%,100%{translate:0 0;rotate:-4deg}20%{translate:-16px -12px;rotate:5deg}45%{translate:7px -33px;rotate:-2deg}70%{translate:22px -17px;rotate:4deg}88%{translate:-7px 5px;rotate:-1deg}}
+#cosmo-v10-galaxy{transition:opacity 1.4s ease!important}
+#cosmo-v10-galaxy .gcore{animation:v11arrive 2.8s cubic-bezier(.12,.88,.18,1) both!important}
+@keyframes v11arrive{0%{scale:.02;rotate:-210deg;filter:brightness(3.2) blur(7px)}35%{scale:.72;rotate:-38deg;filter:brightness(1.7) blur(1px)}70%{scale:1.1;rotate:6deg;filter:brightness(1.2)}100%{scale:1;rotate:0;filter:none}}
+#cosmo-v10-galaxy .arm{animation-timing-function:linear!important}
+#cosmo-v10-galaxy .center{animation-duration:3.2s!important}
+
+/* New replacement page */
+#cosmo-exploration{
+ min-height:100vh;padding:110px 7vw 150px;position:relative;
+ background:radial-gradient(circle at 20% 20%,rgba(72,167,255,.08),transparent 30%),radial-gradient(circle at 80% 75%,rgba(133,80,255,.08),transparent 35%);
+}
+.ceyebrow{font:800 10px monospace;letter-spacing:3px;color:#83dfff}
+#cosmo-exploration h2{font-size:clamp(36px,7vw,82px);margin:14px 0 10px;letter-spacing:-.04em}
+#cosmo-exploration .lead{max-width:650px;color:#7695a2;line-height:1.7}
+.cosmo-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:42px}
+.cosmo-explore-card{min-height:210px;padding:23px;border-radius:25px;border:1px solid rgba(134,221,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));position:relative;overflow:hidden;cursor:pointer;transition:.3s}
+.cosmo-explore-card:hover{transform:translateY(-7px);border-color:rgba(149,231,255,.36);box-shadow:0 25px 60px rgba(0,0,0,.28)}
+.cosmo-explore-card .num{font:800 9px monospace;color:#74cbe4;letter-spacing:2px}
+.cosmo-explore-card .big{font-size:42px;margin:25px 0 13px}
+.cosmo-explore-card h3{margin:0 0 8px}.cosmo-explore-card p{color:#7894a0;font-size:14px;line-height:1.6}
+.cosmo-explore-card.active:after{content:"ACTIVE";position:absolute;right:16px;top:16px;color:#bdf4ff;font:800 8px monospace;letter-spacing:2px}
+@media(max-width:800px){.cosmo-explore-grid{grid-template-columns:1fr}#cosmo-command-bar{min-width:calc(100vw - 86px)!important;bottom:12px!important}#cosmo-ambient-toggle{right:10px;bottom:85px}#cosmo-ambient-label{right:70px;bottom:100px}}

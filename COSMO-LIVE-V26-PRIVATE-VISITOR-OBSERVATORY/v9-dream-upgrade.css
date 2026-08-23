@@ -1,0 +1,179 @@
+
+/* V9 — CLEAN MUSIC UI, ADVANCED MENU, DREAM GALAXY SEQUENCE */
+
+/* Aggressively remove the obsolete moving/floating song box.
+   The actual audio system can remain available through the command controls. */
+#cosmo-music-unified,
+#cosmo-unified-dock,
+.music-moving-box,
+.music-box,
+.floating-music,
+.moving-music,
+[id*="moving-music"],
+[class*="moving-music"],
+[class*="music-float"],
+[class*="floating-music"]{
+  display:none!important;
+}
+
+/* Advanced three-bars button */
+#cosmo-top-menu-btn{
+  width:56px!important;height:56px!important;border-radius:20px!important;
+  overflow:hidden;
+}
+#cosmo-top-menu-btn:before{
+  content:"";position:absolute;inset:-60%;
+  background:conic-gradient(from 0deg,transparent,rgba(157,237,255,.22),transparent 24%);
+  animation:menuSweep 5s linear infinite;pointer-events:none;
+}
+#cosmo-top-menu-btn:after{
+  content:"";position:absolute;inset:5px;border-radius:16px;
+  border:1px solid rgba(196,245,255,.08);pointer-events:none;
+}
+.cosmo-hamburger{position:relative;z-index:2}
+@keyframes menuSweep{to{rotate:360deg}}
+
+#cosmo-top-panel{
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 92% 5%,rgba(113,215,255,.10),transparent 27%),
+    radial-gradient(circle at 10% 100%,rgba(139,93,255,.10),transparent 30%),
+    linear-gradient(145deg,rgba(5,14,27,.985),rgba(7,20,35,.97))!important;
+}
+#cosmo-top-panel:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(210,246,255,.75) .55px,transparent .7px);
+  background-size:23px 23px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+.ctp-head{position:relative;font-size:11px!important}
+.ctp-head:after{
+  content:"SYSTEM // NAVIGATION // EFFECTS";
+  display:block;margin-top:7px;color:#5d8392;font:700 7px monospace;letter-spacing:1.8px;
+}
+.ctp-action{position:relative;overflow:hidden}
+.ctp-action:after{
+  content:"";position:absolute;left:-110%;top:0;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(200,248,255,.12),transparent);
+  transform:skewX(-20deg);transition:left .55s ease;
+}
+.ctp-action:hover:after{left:150%}
+.ctp-action:hover .ico{filter:drop-shadow(0 0 8px rgba(181,241,255,.75));transform:scale(1.12)}
+.ctp-action .ico{transition:.25s}
+
+/* New menu footer / system readout */
+.cosmo-menu-readout{
+  position:relative;margin-top:9px;padding:10px 11px;border-radius:15px;
+  display:flex;justify-content:space-between;gap:8px;align-items:center;
+  border:1px solid rgba(132,221,255,.09);background:rgba(255,255,255,.018);
+  color:#607f8b;font:700 8px monospace;letter-spacing:1px;
+}
+.cosmo-menu-readout strong{color:#c9f6ff}
+.cosmo-menu-readout .scan{
+  width:36px;height:4px;border-radius:99px;background:rgba(117,216,255,.12);overflow:hidden;
+}
+.cosmo-menu-readout .scan i{display:block;width:35%;height:100%;background:#a4efff;box-shadow:0 0 10px #a4efff;animation:scanMove 2.4s ease-in-out infinite}
+@keyframes scanMove{0%,100%{translate:0}50%{translate:190%}}
+
+/* Improved star */
+#cosmo-digital-star{
+  width:54px!important;height:54px!important;
+  animation:starFloatV9 6.2s cubic-bezier(.45,.05,.55,.95) infinite!important;
+}
+#cosmo-digital-star .star-core{
+  width:10px!important;height:10px!important;
+  animation:starCoreBlink 1.7s ease-in-out infinite;
+}
+#cosmo-digital-star:after{
+  content:"";position:absolute;width:42px;height:42px;border-radius:50%;
+  border:1px dashed rgba(220,248,255,.35);animation:starRing 8s linear infinite;
+}
+@keyframes starFloatV9{
+  0%,100%{translate:0 0;rotate:-5deg}
+  18%{translate:-18px -16px;rotate:7deg}
+  42%{translate:10px -34px;rotate:-4deg}
+  68%{translate:24px -13px;rotate:5deg}
+  84%{translate:-8px 9px;rotate:-2deg}
+}
+@keyframes starCoreBlink{50%{scale:1.42;filter:brightness(1.55)}}
+@keyframes starRing{to{rotate:360deg}}
+
+/* Cinematic galaxy */
+#cosmo-galaxy-overlay{
+  background:
+    radial-gradient(circle at 50% 50%,rgba(80,51,190,.20),transparent 24%),
+    radial-gradient(circle at 50% 50%,rgba(40,142,220,.11),transparent 48%),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,.04),rgba(0,0,0,.78) 100%)!important;
+  transition:opacity .8s ease!important;
+}
+#cosmo-galaxy-overlay.active #cosmo-galaxy-core{
+  animation:galaxyArrival 1.7s cubic-bezier(.15,.9,.2,1) both;
+}
+@keyframes galaxyArrival{
+  0%{scale:.04;rotate:-180deg;filter:brightness(2.8) blur(4px)}
+  38%{scale:1.32;rotate:18deg;filter:brightness(1.8) blur(.5px)}
+  70%{scale:.94;rotate:-5deg;filter:brightness(1.25)}
+  100%{scale:1;rotate:0;filter:brightness(1)}
+}
+#cosmo-galaxy-overlay.fade-out{
+  opacity:0!important;
+  filter:blur(3px) brightness(1.7);
+}
+#cosmo-galaxy-core{
+  width:0;height:0;
+}
+.galaxy-arm{
+  opacity:.9!important;
+  animation-name:galaxySpinV9!important;
+}
+.galaxy-arm:nth-child(1){animation-duration:11s!important}
+.galaxy-arm:nth-child(2){animation-duration:14s!important}
+.galaxy-arm:nth-child(3){animation-duration:17s!important}
+.galaxy-arm:nth-child(4){animation-duration:13s!important}
+@keyframes galaxySpinV9{to{rotate:360deg}}
+.galaxy-center{
+  width:68px!important;height:68px!important;
+  box-shadow:0 0 35px #fff,0 0 110px rgba(147,118,255,.85),0 0 190px rgba(91,209,255,.28)!important;
+}
+
+/* Dream text finale */
+#cosmo-dream-finale{
+  position:fixed;inset:0;z-index:2147483647;display:none;
+  place-items:center;pointer-events:none;
+  background:radial-gradient(circle,rgba(24,18,54,.08),rgba(0,0,0,.56));
+}
+#cosmo-dream-finale.show{display:grid;animation:finaleBg 7.2s ease both}
+#cosmo-dream-finale .dream-text{
+  position:relative;text-align:center;color:#fff;
+  font:900 clamp(28px,6vw,78px)/1.05 Georgia,serif;
+  letter-spacing:.08em;text-transform:lowercase;
+  text-shadow:0 0 8px #fff,0 0 28px rgba(205,234,255,.95),0 0 75px rgba(126,119,255,.7);
+  animation:dreamTextIn 6.7s cubic-bezier(.16,.8,.2,1) both;
+}
+#cosmo-dream-finale .dream-text:after{
+  content:"∞";display:block;margin-top:17px;font:400 23px serif;letter-spacing:0;
+  opacity:.7;animation:infinityDrift 3s ease-in-out infinite;
+}
+#cosmo-dream-finale .dream-specks{
+  position:absolute;inset:0;opacity:.75;
+  background-image:radial-gradient(#fff 1px,transparent 1.6px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at center,black,transparent 70%);
+  animation:speckDrift 8s linear infinite;
+}
+@keyframes finaleBg{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
+@keyframes dreamTextIn{
+  0%{opacity:0;translate:0 35px;filter:blur(14px);scale:.88}
+  22%{opacity:1;translate:0 0;filter:blur(0);scale:1}
+  72%{opacity:1;filter:blur(0)}
+  100%{opacity:0;translate:0 -18px;filter:blur(10px);scale:1.04}
+}
+@keyframes infinityDrift{50%{translate:0 6px;opacity:1}}
+@keyframes speckDrift{to{background-position:44px 88px}}
+
+#cosmo-star-sequence-badge{
+  position:fixed;left:50%;bottom:98px;translate:-50% 0;z-index:2147483647;
+  display:none;color:#bdefff;font:700 8px monospace;letter-spacing:2px;
+  text-shadow:0 0 14px #78dfff;pointer-events:none;
+}
+#cosmo-star-sequence-badge.show{display:block;animation:badgeFade 5.4s ease both}
+@keyframes badgeFade{0%,100%{opacity:0;translate:-50% 10px}20%,70%{opacity:1;translate:-50% 0}}

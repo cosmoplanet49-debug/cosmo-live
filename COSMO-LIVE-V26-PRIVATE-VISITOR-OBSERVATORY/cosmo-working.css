@@ -1,0 +1,59 @@
+
+/* Strong, visible card backgrounds */
+.profile-live-card{
+  isolation:isolate;
+  background:#07101b!important;
+}
+.profile-live-card.discord-profile-card{
+  background:
+    radial-gradient(circle at 88% 8%,rgba(157,91,255,.42),transparent 28%),
+    radial-gradient(circle at 8% 90%,rgba(83,48,181,.22),transparent 38%),
+    linear-gradient(145deg,#171126 0%,#0b1020 50%,#070c15 100%)!important;
+}
+.profile-live-card.spotify-profile-card{
+  background:
+    radial-gradient(circle at 84% 10%,rgba(57,242,141,.36),transparent 27%),
+    radial-gradient(circle at 12% 90%,rgba(13,136,81,.2),transparent 35%),
+    linear-gradient(145deg,#071b14 0%,#09261b 48%,#050c0a 100%)!important;
+}
+.profile-live-card.roblox-profile-card{
+  background:
+    radial-gradient(circle at 84% 12%,rgba(69,148,255,.4),transparent 28%),
+    radial-gradient(circle at 12% 90%,rgba(51,91,185,.2),transparent 35%),
+    linear-gradient(145deg,#091a2e 0%,#102b45 48%,#050b12 100%)!important;
+}
+.profile-live-card::before{
+  opacity:1!important;
+  mix-blend-mode:screen;
+}
+.profile-live-card::after{
+  z-index:0!important;
+}
+.profile-live-card .profile-banner{
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.discord-profile-card .profile-banner{background:rgba(22,13,47,.65)!important}
+.spotify-profile-card .profile-banner{background:rgba(4,38,23,.62)!important}
+.roblox-profile-card .profile-banner{background:rgba(5,30,53,.65)!important}
+
+/* Make cards look more like full profile panels */
+.profile-body{
+  background:linear-gradient(180deg,rgba(4,9,15,.08),rgba(2,5,9,.42));
+}
+.profile-footer{
+  background:rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(6px);
+}
+
+/* Reliable modal */
+.cosmo-modal-backdrop{z-index:2147483000!important}
+.cosmo-modal{z-index:2147483001!important}
+.cosmo-modal-backdrop.open{display:grid!important}
+
+/* Ambient control is always visible */
+.ambient-sound-toggle{
+  z-index:2147482000!important;
+  border-radius:999px;
+  min-width:116px;
+}
+.ambient-sound-toggle:active{transform:scale(.95)}

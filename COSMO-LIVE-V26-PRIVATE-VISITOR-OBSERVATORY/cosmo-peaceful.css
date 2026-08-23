@@ -1,0 +1,75 @@
+
+/* COSMO PEACEFUL MODE */
+.profile-live-card{
+  border-radius:20px!important;overflow:hidden!important;
+  min-height:315px!important;
+  box-shadow:0 20px 65px rgba(0,0,0,.42)!important;
+}
+.profile-live-card::after{animation:peaceShine 11s ease-in-out infinite!important}
+@keyframes peaceShine{
+  0%,55%{transform:translateX(-130%) rotate(22deg);opacity:0}
+  68%{opacity:.75}
+  100%{transform:translateX(410%) rotate(22deg);opacity:0}
+}
+.discord-profile-card{
+  background:
+    radial-gradient(circle at 86% 6%,rgba(151,112,255,.46),transparent 38%),
+    radial-gradient(circle at 12% 94%,rgba(69,56,160,.23),transparent 48%),
+    linear-gradient(145deg,#131027,#090d1a 58%,#060b13)!important;
+}
+.spotify-profile-card{
+  background:
+    radial-gradient(circle at 84% 6%,rgba(70,233,157,.40),transparent 38%),
+    radial-gradient(circle at 10% 96%,rgba(23,127,82,.20),transparent 48%),
+    linear-gradient(145deg,#071b14,#07130f 58%,#050b09)!important;
+}
+.roblox-profile-card{
+  background:
+    radial-gradient(circle at 84% 8%,rgba(99,176,255,.46),transparent 38%),
+    radial-gradient(circle at 8% 96%,rgba(43,87,184,.20),transparent 48%),
+    linear-gradient(145deg,#091a2e,#08111d 58%,#05090f)!important;
+}
+.profile-banner{height:114px!important}
+.profile-footer{background:rgba(1,5,10,.62)!important;backdrop-filter:blur(16px)}
+
+/* Calm floating particles */
+#cosmo-peace-particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#cosmo-peace-particles i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:rgba(195,235,255,.85);box-shadow:0 0 10px rgba(117,210,255,.65);
+  animation:floatPeace var(--t) ease-in-out infinite alternate;
+}
+@keyframes floatPeace{
+  from{transform:translate3d(0,0,0);opacity:.18}
+  to{transform:translate3d(var(--x),-90px,0);opacity:.95}
+}
+
+/* Special system drawer */
+.cosmo-special-drawer{
+  position:fixed;right:18px;bottom:74px;width:min(320px,calc(100vw - 36px));
+  z-index:999999;transform:translateY(25px);opacity:0;pointer-events:none;
+  transition:.3s ease;
+}
+.cosmo-special-drawer.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.special-card{
+  padding:16px;border:1px solid rgba(119,210,255,.22);border-radius:18px;
+  background:linear-gradient(145deg,rgba(9,20,33,.96),rgba(3,8,14,.98));
+  box-shadow:0 25px 80px rgba(0,0,0,.55),0 0 30px rgba(72,174,255,.08);
+}
+.special-card h3{margin:0 0 7px;color:#e9f8ff;font:900 15px system-ui}
+.special-card p{margin:0;color:#93adbd;font:11px/1.6 system-ui}
+.special-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.special-grid button{
+  padding:9px;border:1px solid rgba(119,210,255,.15);border-radius:10px;
+  background:rgba(8,19,30,.7);color:#9ddfff;font:800 8px monospace;cursor:none;
+}
+.special-grid button:hover{border-color:#82dcff;transform:translateY(-2px)}
+.cosmo-special-hud{
+  left:16px!important;bottom:16px!important;border-radius:999px!important;
+}
+.cosmo-special-hud button{
+  border:0;background:transparent;color:inherit;font:inherit;cursor:none;padding:0;
+}
+
+body.cosmo-focus .profile-live-card:not(:hover){opacity:.5;filter:saturate(.75) blur(.2px)}
+body.cosmo-focus .profile-live-card:hover{opacity:1}

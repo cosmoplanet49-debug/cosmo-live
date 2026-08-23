@@ -1,0 +1,82 @@
+
+/* FINAL VISUAL REPAIR + SPECIAL COSMO SYSTEMS */
+.profile-live-card{
+  border-radius:18px!important;
+  overflow:hidden!important;
+  min-height:310px!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.42)!important;
+}
+.profile-live-card .profile-banner{height:112px!important}
+.discord-profile-card{
+  background:
+    linear-gradient(180deg,rgba(117,70,194,.2),rgba(5,10,19,.94)),
+    radial-gradient(circle at 85% 0,rgba(181,109,255,.62),transparent 38%),
+    radial-gradient(circle at 10% 100%,rgba(74,49,180,.28),transparent 45%)!important;
+}
+.spotify-profile-card{
+  background:
+    linear-gradient(180deg,rgba(28,135,79,.16),rgba(3,12,9,.95)),
+    radial-gradient(circle at 85% 0,rgba(71,244,145,.48),transparent 38%),
+    radial-gradient(circle at 5% 100%,rgba(0,122,71,.26),transparent 45%)!important;
+}
+.roblox-profile-card{
+  background:
+    linear-gradient(180deg,rgba(39,98,183,.18),rgba(4,10,17,.95)),
+    radial-gradient(circle at 85% 0,rgba(95,168,255,.55),transparent 38%),
+    radial-gradient(circle at 5% 100%,rgba(31,79,177,.26),transparent 45%)!important;
+}
+.profile-live-card .profile-body{
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.18))!important;
+}
+.profile-live-card .profile-footer{
+  background:rgba(1,5,11,.7)!important;
+  backdrop-filter:blur(14px);
+}
+.profile-live-card .profile-banner::after{
+  opacity:.75!important;
+}
+.profile-live-card:hover{transform:translateY(-9px) scale(1.012)!important}
+
+/* Modal panels now have unique backgrounds */
+.cosmo-modal{
+  border-radius:20px!important;
+  overflow:hidden;
+}
+.cosmo-modal::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(82,191,255,.2),transparent 30%),
+    repeating-linear-gradient(0deg,transparent 0 24px,rgba(130,213,255,.035) 25px 26px);
+}
+.cosmo-modal>*{position:relative;z-index:1}
+.cosmo-modal-backdrop.open .cosmo-modal{animation:cosmoModalIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes cosmoModalIn{from{opacity:0;transform:scale(.9) translateY(25px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Enemy files */
+.cosmo-enemies{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%) translateX(140%);
+  width:min(340px,calc(100vw - 36px));z-index:999999;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.cosmo-enemies.show{transform:translateY(-50%) translateX(0);pointer-events:auto}
+.enemy-panel{
+  display:grid;grid-template-columns:56px 1fr;gap:12px;padding:14px;
+  border:1px solid rgba(255,97,97,.28);border-radius:16px;
+  background:linear-gradient(145deg,rgba(30,8,13,.97),rgba(8,8,16,.98));
+  box-shadow:0 20px 70px rgba(0,0,0,.55),0 0 30px rgba(255,60,90,.08);
+}
+.enemy-mark{display:grid;place-items:center;font-size:25px;border:1px solid rgba(255,100,100,.18);border-radius:12px;color:#ff9fae}
+.enemy-panel span{color:#c77a86;font:800 8px monospace;letter-spacing:1.5px}
+.enemy-panel h3{margin:4px 0;color:#ffe8eb;font:900 18px system-ui}
+.enemy-panel p{margin:0;color:#9b8990;font:11px/1.5 system-ui}
+.cosmo-special-hud{
+  position:fixed;left:16px;bottom:16px;z-index:999990;display:flex;align-items:center;gap:8px;
+  padding:8px 11px;border:1px solid rgba(103,209,255,.18);border-radius:999px;
+  background:rgba(4,12,21,.72);backdrop-filter:blur(12px);
+  color:#8cdcff;font:800 8px monospace;letter-spacing:.8px;
+}
+.cosmo-special-hud span{font:900 14px system-ui;color:#e8f9ff}
+.cosmo-special-hud i{font-style:normal;color:#74efa6;animation:systemPulse 1.6s infinite}
+@keyframes systemPulse{50%{filter:drop-shadow(0 0 8px #74efa6);transform:scale(1.25)}}

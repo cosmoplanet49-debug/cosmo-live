@@ -1,0 +1,77 @@
+
+/* ONE unified control dock: bottom-left, beside ambient music */
+#cosmo-unified-dock{position:fixed!important;left:16px!important;bottom:16px!important;right:auto!important;z-index:2147483500!important;display:flex!important;align-items:center!important;gap:8px!important}
+#cosmo-unified-dock button{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;border-radius:999px!important;border:1px solid rgba(121,218,255,.26)!important;background:rgba(4,13,24,.88)!important;backdrop-filter:blur(14px)!important;color:#a9eaff!important;padding:0 14px!important;font:800 9px monospace!important;letter-spacing:1px!important;box-shadow:0 12px 35px rgba(0,0,0,.36)!important;cursor:pointer!important}
+#cosmo-unified-dock button:hover{transform:translateY(-2px)!important;border-color:#91e2ff!important}
+#cosmo-effects-menu{position:absolute;left:0;bottom:52px;width:255px;padding:10px;border-radius:19px;border:1px solid rgba(119,219,255,.2);background:rgba(4,13,24,.95);backdrop-filter:blur(18px);box-shadow:0 25px 80px rgba(0,0,0,.55);display:none}
+#cosmo-effects-menu.open{display:block;animation:effectsIn .22s ease-out}
+@keyframes effectsIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+#cosmo-effects-menu .effects-title{padding:7px 8px 10px;color:#e9f9ff;font:900 10px monospace;letter-spacing:1.5px}
+#cosmo-effects-menu button{width:100%;justify-content:flex-start!important;border-radius:12px!important;box-shadow:none!important;margin-top:5px!important}
+
+/* Hide old duplicate effect/special/void controls while leaving their logic harmless */
+#cosmo-special-button,#cosmo-specials,
+#cosmo-system-hud,
+#cosmo-personal-window~.cosmo-fab,
+#cosmo-void-window~.cosmo-fab,
+.cosmo-fab{display:none!important}
+
+/* VOID PULSE: global whole-site theme, no first-page-only limitation */
+body.cosmo-global-void{
+  background:#020611!important;
+  color:#dff6ff!important;
+}
+body.cosmo-global-void:before{
+  content:"";position:fixed;inset:0;z-index:-10;pointer-events:none;
+  background:
+   radial-gradient(circle at 15% 20%,rgba(46,143,255,.22),transparent 27%),
+   radial-gradient(circle at 85% 18%,rgba(157,84,255,.18),transparent 29%),
+   radial-gradient(circle at 50% 90%,rgba(46,210,255,.11),transparent 30%),
+   linear-gradient(180deg,#030817 0%,#01030a 100%);
+}
+body.cosmo-global-void #cosmo-global-stars{display:block}
+body.cosmo-global-void section{background-color:transparent!important}
+body.cosmo-global-void .card,
+body.cosmo-global-void .profile-live-card{
+  border-color:rgba(115,215,255,.22)!important;
+  box-shadow:0 22px 75px rgba(0,0,0,.5),0 0 35px rgba(81,182,255,.09)!important;
+}
+body.cosmo-global-void .section-head b{color:#87ddff!important}
+#cosmo-global-stars{display:none;position:fixed;inset:0;z-index:-9;pointer-events:none;overflow:hidden}
+#cosmo-global-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e2f7ff;box-shadow:0 0 11px rgba(132,220,255,.85);animation:globalStar var(--d) ease-in-out infinite alternate}
+@keyframes globalStar{to{transform:translate(var(--x),-55px) scale(1.45);opacity:.2}}
+
+/* Dream mode: cozy, crisp, not blurry */
+#cosmo-cozy-dream{position:fixed;inset:0;z-index:2147482000;display:none;pointer-events:none;overflow:hidden}
+#cosmo-cozy-dream.on{display:block;animation:cozyIn .8s ease}
+@keyframes cozyIn{from{opacity:0}to{opacity:1}}
+#cosmo-cozy-dream:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 12% 16%,rgba(255,195,223,.12),transparent 25%),
+ radial-gradient(circle at 82% 18%,rgba(177,145,255,.12),transparent 26%),
+ radial-gradient(circle at 48% 84%,rgba(122,211,255,.09),transparent 30%);
+}
+.cozy-moon{position:absolute;right:9%;top:11%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#f0dcff 58%,rgba(232,196,255,.22) 62%,transparent 70%);box-shadow:0 0 70px rgba(234,203,255,.28)}
+.cozy-cloud{position:absolute;width:260px;height:80px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.035),rgba(231,211,255,.11),rgba(255,255,255,.03));border:1px solid rgba(240,220,255,.07);animation:cloudDrift var(--d) ease-in-out infinite alternate}
+@keyframes cloudDrift{to{transform:translateX(var(--x))}}
+.cozy-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7ff;box-shadow:0 0 13px rgba(255,216,255,.7);animation:cozyTwinkle var(--d) ease-in-out infinite alternate}
+@keyframes cozyTwinkle{to{transform:translateY(-18px);opacity:.3}}
+#cosmo-dream-note{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:2147483001;display:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(240,218,255,.18);background:rgba(20,13,34,.72);color:#f5eaff;font:800 9px monospace;letter-spacing:1.5px;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+#cosmo-dream-note.on{display:block;animation:noteIn .45s ease}
+@keyframes noteIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* Explicitly prevent the previous dream blur/filter */
+body.cosmo-dream,body.cosmo-dream-v2{filter:none!important}
+body.cosmo-dream-v2 .profile-live-card,body.cosmo-dream-v2 .card{filter:none!important}
+
+/* Page 02 extra polish */
+#profile .section-head{margin-bottom:30px!important}
+#profile .grid{gap:18px!important}
+#profile .card{position:relative}
+#profile .card h3{font-size:18px!important;letter-spacing:.03em}
+#profile .card .icon{box-shadow:inset 0 0 22px rgba(123,216,255,.05),0 0 20px rgba(103,203,255,.05)}
+#profile .card small{color:#7fa2b2!important}
+#profile .personal-command-deck .pnode{position:relative;overflow:hidden}
+#profile .personal-command-deck .pnode:after{content:"";position:absolute;inset:auto -30px -40px auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(118,210,255,.13),transparent 70%)}
+#profile .personal-command-deck .pnode:nth-child(2):after{background:radial-gradient(circle,rgba(123,238,181,.12),transparent 70%)}
+#profile .personal-command-deck .pnode:nth-child(3):after{background:radial-gradient(circle,rgba(186,142,255,.12),transparent 70%)}
+#profile .personal-command-deck .pnode:nth-child(4):after{background:radial-gradient(circle,rgba(255,191,225,.12),transparent 70%)}
+@media(max-width:700px){#cosmo-unified-dock{left:10px!important;bottom:10px!important}#cosmo-effects-menu{width:235px}}

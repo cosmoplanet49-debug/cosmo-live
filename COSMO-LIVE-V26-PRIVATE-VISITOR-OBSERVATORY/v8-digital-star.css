@@ -1,0 +1,64 @@
+
+/* V8 — DIGITAL STAR + GALAXY SUPERNOVA EVENT */
+#cosmo-digital-star{
+  position:fixed;right:38px;bottom:105px;z-index:2147483646;
+  width:46px;height:46px;border:0;background:transparent;cursor:pointer;
+  display:none;place-items:center;filter:drop-shadow(0 0 10px rgba(255,255,255,.9));
+  animation:starFloat 4.6s ease-in-out infinite;
+}
+#cosmo-digital-star.visible{display:grid}
+#cosmo-digital-star:hover{transform:scale(1.16);filter:drop-shadow(0 0 20px #fff)}
+#cosmo-digital-star .star-core{
+  width:8px;height:8px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px #fff,0 0 18px rgba(197,239,255,.95),0 0 38px rgba(155,211,255,.7);
+}
+#cosmo-digital-star .ray{position:absolute;width:2px;height:32px;border-radius:99px;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);box-shadow:0 0 8px #fff}
+#cosmo-digital-star .r1{transform:rotate(0deg)}
+#cosmo-digital-star .r2{transform:rotate(45deg)}
+#cosmo-digital-star .r3{transform:rotate(90deg)}
+#cosmo-digital-star .r4{transform:rotate(135deg)}
+#cosmo-digital-star .orbit{position:absolute;width:34px;height:14px;border:1px solid rgba(208,244,255,.65);border-radius:50%;transform:rotate(-28deg);animation:orbitSpin 3.5s linear infinite}
+#cosmo-digital-star .orbit:after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;right:3px;top:-2px;box-shadow:0 0 9px #fff}
+@keyframes starFloat{0%,100%{translate:0 0;rotate:-4deg}25%{translate:-9px -12px;rotate:5deg}50%{translate:5px -21px;rotate:-2deg}75%{translate:10px -9px;rotate:4deg}}
+@keyframes orbitSpin{to{transform:rotate(332deg)}}
+
+#cosmo-galaxy-overlay{
+ position:fixed;inset:0;z-index:2147483643;pointer-events:none;opacity:0;
+ transition:opacity .55s ease;overflow:hidden;
+ background:radial-gradient(circle at 50% 50%,rgba(48,21,99,.32),rgba(4,9,25,.2) 38%,rgba(0,0,0,.52) 100%);
+}
+#cosmo-galaxy-overlay.active{opacity:1}
+#cosmo-galaxy-core{
+ position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);
+}
+.galaxy-arm{
+ position:absolute;left:50%;top:50%;width:420px;height:120px;transform-origin:0 50%;
+ border-radius:50%;background:
+ radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+ linear-gradient(90deg,rgba(130,218,255,.7),rgba(123,83,255,.28),transparent 80%);
+ filter:blur(.15px) drop-shadow(0 0 15px rgba(121,203,255,.45));
+ opacity:.75;animation:galaxySpin 14s linear infinite;
+}
+.galaxy-arm:nth-child(1){transform:rotate(10deg) skewY(-10deg)}
+.galaxy-arm:nth-child(2){transform:rotate(100deg) skewY(-10deg);animation-duration:17s}
+.galaxy-arm:nth-child(3){transform:rotate(190deg) skewY(-10deg);animation-duration:13s}
+.galaxy-arm:nth-child(4){transform:rotate(280deg) skewY(-10deg);animation-duration:16s}
+.galaxy-center{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 4%,#d8f4ff 10%,#8a77ff 28%,rgba(92,53,205,.25) 55%,transparent 72%);box-shadow:0 0 28px #fff,0 0 90px rgba(123,108,255,.7);animation:corePulse 2.3s ease-in-out infinite}
+@keyframes galaxySpin{to{filter:blur(.15px) drop-shadow(0 0 15px rgba(121,203,255,.45));rotate:360deg}}
+@keyframes corePulse{50%{scale:1.22;filter:brightness(1.5)}}
+
+.supernova{
+ position:fixed;left:var(--x);top:var(--y);width:10px;height:10px;border-radius:50%;
+ transform:translate(-50%,-50%);pointer-events:none;z-index:2147483647;
+ background:#fff;box-shadow:0 0 25px #fff,0 0 70px #b8e9ff;
+ animation:supernova .95s cubic-bezier(.1,.8,.2,1) forwards;
+}
+.supernova:before,.supernova:after{content:"";position:absolute;inset:50%;width:2px;height:260px;transform:translate(-50%,-50%);background:linear-gradient(transparent,#fff,transparent);box-shadow:0 0 20px #bdefff}
+.supernova:after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes supernova{0%{scale:.15;opacity:1}35%{scale:18;opacity:1}100%{scale:35;opacity:0}}
+
+.cosmo-star-trail{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;pointer-events:none;z-index:2147483645;box-shadow:0 0 12px #fff;animation:trailFade .9s ease-out forwards}
+@keyframes trailFade{to{opacity:0;scale:.15}}
+
+#cosmo-galaxy-hint{position:fixed;right:26px;bottom:76px;z-index:2147483647;display:none;color:#dff8ff;font:800 8px monospace;letter-spacing:1.4px;text-shadow:0 0 10px #8ee7ff;pointer-events:none}
+#cosmo-digital-star.visible~#cosmo-galaxy-hint{display:block}

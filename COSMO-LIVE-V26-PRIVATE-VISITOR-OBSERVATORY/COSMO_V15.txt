@@ -1,0 +1,16 @@
+COSMO V15 — Cosmic Interface Expansion
+
+Added:
+- COSMO CONTROL DECK
+- Live status / activity / audio / origin cards
+- Identity stat strip
+- VOID MEMORY archive section
+- CS orbital archive emblem
+- Personal activity archive concept
+- Traveling, gaming, gym and eating hobby cards
+- More icons and micro-labels
+- Responsive layouts
+- Dashboard values mirror live status/music state
+- Existing Discord WebSocket bridge preserved
+
+Keep Discord token only in .env on the backend.

@@ -1,0 +1,75 @@
+
+/* COSMO LIVE FIX — compact cards belong inside the first-page hero */
+.cosmo-live-links{
+  position:relative;
+  z-index:8;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  width:min(720px,calc(100vw - 48px));
+  margin:26px 0 0 !important;
+}
+.quick-links.cosmo-live-links a.live-mini{
+  min-width:0;
+  min-height:76px;
+  padding:10px 11px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  border:1px solid rgba(103,203,255,.22);
+  background:linear-gradient(145deg,rgba(7,18,29,.9),rgba(3,8,14,.92));
+  box-shadow:0 10px 35px rgba(0,0,0,.28);
+  overflow:hidden;
+  position:relative;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.quick-links.cosmo-live-links a.live-mini:hover{
+  transform:translateY(-4px);
+  border-color:#66d0ff;
+  box-shadow:0 18px 45px rgba(0,0,0,.5),0 0 22px rgba(74,190,255,.12);
+}
+.quick-links.cosmo-live-links a.live-mini::after{
+  content:"";position:absolute;inset:auto -20% 0;height:1px;
+  background:linear-gradient(90deg,transparent,#77d8ff,transparent);
+  opacity:.45;
+}
+.live-mini .mini-icon{
+  flex:0 0 auto;
+  width:26px;height:26px;display:grid;place-items:center;
+  color:#77d8ff;font-size:17px;
+}
+.discord-mini .mini-icon{color:#b384ff}.spotify-mini .mini-icon{color:#7af0aa}.roblox-mini .mini-icon{color:#72b4ff}
+.mini-copy{min-width:0;display:grid;gap:3px;flex:1}
+.mini-copy small{font:700 8px monospace;letter-spacing:1px;color:#7fa0b2}
+.mini-copy b{font:700 11px monospace;color:#e2f5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-copy em{font:700 8px monospace;font-style:normal;color:#79c3e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-arrow{font-size:12px;color:#6ebee5}
+.mini-cover,.mini-avatar{width:34px;height:34px;object-fit:cover;display:none;border:1px solid rgba(255,255,255,.16)}
+.mini-cover{border-radius:7px}.mini-avatar{border-radius:50%;border-color:#569fff}
+.spotify-mini.playing{border-color:rgba(92,234,145,.6)}
+.spotify-mini.playing .mini-icon{animation:musicBeat .8s ease-in-out infinite alternate}
+@keyframes musicBeat{to{transform:scale(1.18);filter:drop-shadow(0 0 8px #7af0aa)}}
+
+/* Extra interactive COSMO buttons */
+.cosmo-action-strip{
+  position:relative;z-index:7;display:flex;gap:8px;flex-wrap:wrap;
+  margin-top:14px;
+}
+.cosmo-action{
+  border:1px solid rgba(103,203,255,.2);
+  background:rgba(5,14,23,.8);color:#8edbff;
+  padding:8px 10px;font:700 9px monospace;letter-spacing:.7px;
+  transition:.18s;cursor:none;
+}
+.cosmo-action:hover{transform:translateY(-3px);border-color:#75d7ff;background:#0a202d}
+.cosmo-toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  opacity:0;z-index:1000000;padding:10px 14px;border:1px solid rgba(105,212,255,.35);
+  background:rgba(3,10,16,.94);color:#9ae2ff;font:700 10px monospace;
+  transition:.25s;pointer-events:none;
+}
+.cosmo-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  .cosmo-live-links{grid-template-columns:1fr;width:min(420px,calc(100vw - 36px))}
+}
