@@ -304,6 +304,45 @@ async function updateRoblox() {
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const DISCORD_USER_ID = process.env.DISCORD_USER_ID;
 
+function applyDiscordPresence(presence) {
+  const activity = presence?.activities?.find(activity => activity.type !== 4);
+
+  state.discord = {
+    connected: true,
+    status: presence?.status || "offline",
+    activity: activity
+      ? {
+          name: activity.name,
+          details: activity.details || null,
+          state: activity.state || null,
+          type: activity.type
+        }
+      : null
+  };
+
+  push();
+  console.log(`COSMO status changed to: ${state.discord.status}`);
+}
+
+async function syncInitialDiscordPresence(client) {
+  for (const guild of client.guilds.cache.values()) {
+    try {
+      const member = await guild.members.fetch(DISCORD_USER_ID);
+
+      if (member.presence) {
+        applyDiscordPresence(member.presence);
+        return;
+      }
+    } catch {
+      // COSMO user is not in this guild; try the next one.
+    }
+  }
+
+  console.log("Could not find an initial Discord presence for COSMO.");
+  state.discord.connected = true;
+  push();
+}
+
 if (DISCORD_TOKEN && DISCORD_USER_ID) {
   const client = new Client({
     intents: [
@@ -313,30 +352,22 @@ if (DISCORD_TOKEN && DISCORD_USER_ID) {
     ]
   });
 
-  client.once(Events.ClientReady, () => {
+  client.once(Events.ClientReady, async () => {
     state.discord.connected = true;
-    push();
-    console.log(`COSMO tracker connected as ${client.user?.tag || client.user?.id || "Discord bot"}`);
+
+    console.log(
+      `COSMO tracker connected as ${
+        client.user?.tag || client.user?.id || "Discord bot"
+      }`
+    );
+
+    await syncInitialDiscordPresence(client);
   });
 
   client.on(Events.PresenceUpdate, (_oldPresence, newPresence) => {
     if (newPresence.userId !== DISCORD_USER_ID) return;
 
-    const activity = newPresence.activities?.find(activity => activity.type !== 4);
-
-    state.discord = {
-      connected: true,
-      status: newPresence.status || "offline",
-      activity: activity
-        ? {
-            name: activity.name,
-            details: activity.details || null,
-            state: activity.state || null,
-            type: activity.type
-          }
-        : null
-    };
-    push();
+    applyDiscordPresence(newPresence);
   });
 
   client.on(Events.Error, error => {
@@ -351,7 +382,9 @@ if (DISCORD_TOKEN && DISCORD_USER_ID) {
     push();
   });
 } else {
-  console.warn("Discord tracker not configured: DISCORD_TOKEN or DISCORD_USER_ID is missing.");
+  console.warn(
+    "Discord tracker not configured: DISCORD_TOKEN or DISCORD_USER_ID is missing."
+  );
 }
 
 const server = app.listen(PORT, HOST, () => {
