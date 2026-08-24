@@ -397,7 +397,37 @@ if (DISCORD_TOKEN && DISCORD_USER_ID) {
 const server = app.listen(PORT, HOST, () => {
   console.log(`COSMO tracker listening on ${HOST}:${PORT}`);
 });
+app.post("/visit", (req, res) => {
+  const today = new Date().toDateString();
 
+  // Reset today's counter when a new day starts
+  if (visitors.lastReset !== today) {
+    visitors.today = 0;
+    visitors.lastReset = today;
+  }
+
+  visitors.total += 1;
+  visitors.today += 1;
+
+  visitors.visits.push({
+    time: new Date().toISOString()
+  });
+
+  // Keep only the latest 100 visits in memory
+  if (visitors.visits.length > 100) {
+    visitors.visits.shift();
+  }
+
+  res.json({ success: true });
+});
+
+app.get("/visitors", (req, res) => {
+  res.json({
+    total: visitors.total,
+    today: visitors.today,
+    recent: visitors.visits
+  });
+});
 const wss = new WebSocketServer({
   server,
   path: "/live"
