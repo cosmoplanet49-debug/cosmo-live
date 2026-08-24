@@ -6,6 +6,7 @@ import { Client, GatewayIntentBits, Events } from "discord.js";
 dotenv.config();
 
 const app = express();
+app.use(express.json());
 app.disable("x-powered-by");
 
 const PORT = Number(process.env.PORT || 3000);
