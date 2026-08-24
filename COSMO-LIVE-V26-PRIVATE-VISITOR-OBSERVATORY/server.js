@@ -8,6 +8,12 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 app.disable("x-powered-by");
+const visitors = {
+  total: 0,
+  today: 0,
+  lastReset: new Date().toDateString(),
+  visits: []
+};
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
