@@ -422,12 +422,21 @@ app.post("/visit", (req, res) => {
 });
 
 app.get("/visitors", (req, res) => {
+  const adminKey = req.query.key;
+
+  if (!adminKey || adminKey !== process.env.ADMIN_KEY) {
+    return res.status(403).json({
+      error: "Unauthorized"
+    });
+  }
+
   res.json({
     total: visitors.total,
     today: visitors.today,
     recent: visitors.visits
   });
 });
+
 const wss = new WebSocketServer({
   server,
   path: "/live"
