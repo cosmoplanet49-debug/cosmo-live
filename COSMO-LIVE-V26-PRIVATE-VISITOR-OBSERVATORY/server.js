@@ -15,6 +15,23 @@ const pool = new Pool({
     : false
 });
 
+async function initializeDatabase() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS visitors (
+      id SERIAL PRIMARY KEY,
+      visitor_id TEXT UNIQUE NOT NULL,
+      username TEXT,
+      visits INTEGER NOT NULL DEFAULT 0,
+      first_visit TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      last_visit TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+}
+
+initializeDatabase().catch((error) => {
+  console.error("Database initialization error:", error);
+});
+
 const app = express();
 app.use(express.json());
 app.disable("x-powered-by");
