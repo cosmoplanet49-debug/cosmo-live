@@ -6,6 +6,15 @@ import { Client, GatewayIntentBits, Events } from "discord.js";
 
 dotenv.config();
 
+const { Pool } = pg;
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL?.includes("render.com")
+    ? { rejectUnauthorized: false }
+    : false
+});
+
 const app = express();
 app.use(express.json());
 app.disable("x-powered-by");
