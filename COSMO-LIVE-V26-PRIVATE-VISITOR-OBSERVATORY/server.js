@@ -1,4 +1,5 @@
 import express from "express";
+import pg from "pg";
 import dotenv from "dotenv";
 import { WebSocketServer, WebSocket } from "ws";
 import { Client, GatewayIntentBits, Events } from "discord.js";
@@ -51,7 +52,7 @@ function markUpdated() {
 }
 
 function setCors(req, res, next) {
-  const requestOrigin = req.headers.origin;
+   requestOrigin = req.headers.origin;
   if (PUBLIC_ORIGIN === "*") {
     res.setHeader("Access-Control-Allow-Origin", "*");
   } else if (requestOrigin === PUBLIC_ORIGIN) {
